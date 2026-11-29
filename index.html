@@ -1,1 +1,52 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Study Library</title>
+<style>
+body{margin:0;background:#f4f6fa;font-family:Arial;color:#263449}
+header{background:white;padding:25px 8%;border-bottom:1px solid #ddd}
+h1{color:#2457a7}
+main{max-width:950px;margin:auto;padding:25px}
+input{width:100%;padding:15px;border:1px solid #ddd;border-radius:8px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:20px}
+.card{background:white;padding:20px;border-radius:12px;border:1px solid #e5e7eb}
+.card h3{color:#2457a7}
+.card a{color:#2457a7;text-decoration:none}
+footer{text-align:center;padding:25px;color:#777}
+</style>
+</head>
+<body>
+<header>
+<h1>📚 My Study Library</h1>
+<p>College Study Documentation Portal</p>
+</header>
+<main>
+<h2>Welcome Students!</h2>
+<p>Find your notes, assignments and study materials here.</p>
+<input id="search" placeholder="Search your documents..." oninput="filterDocs()">
+<div class="grid">
+<div class="card"><h3>📘 Semester 1</h3><p>Study notes and PDFs</p><a href="#">View Documents →</a></div>
+<div class="card"><h3>📗 Semester 2</h3><p>Study notes and PDFs</p><a href="#">View Documents →</a></div>
+<div class="card"><h3>📙 Semester 3</h3><p>Study notes and PDFs</p><a href="#">View Documents →</a></div>
+<div class="card"><h3>📕 Semester 4</h3><p>Study notes and PDFs</p><a href="#">View Documents →</a></div>
+<div class="card"><h3>💻 Programming</h3><p>Programming notes and practicals</p><a href="#">View Documents →</a></div>
+<div class="card"><h3>📝 Assignments</h3><p>College assignments</p><a href="#">View Documents →</a></div>
+<div class="card"><h3>📂 Projects</h3><p>Project documentation</p><a href="#">View Documents →</a></div>
+<div class="card"><h3>📄 Question Papers</h3><p>Previous examination papers</p><a href="#">View Documents →</a></div>
+</div>
+</main>
+<footer>My Study Library © 2026</footer>
+<script>
+function filterDocs(){
+const q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.card').forEach(c=>{
+c.style.display=c.innerText.toLowerCase().includes(q)?'':'none';
+});
+}
+</script>
+</body>
+</html>
