@@ -213,5 +213,52 @@
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
+  
+<section id="sensor-gallery" style="padding:40px 20px;">
+  <h2 style="text-align:center;">My Sensor Gallery</h2>
+  <div id="sensor-list" style="
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+  "></div>
+</section>
+
+<script>
+async function loadSensors() {
+  const folder =
+    "https://api.github.com/repos/abhimanchi23-art/abhimanchi23-art.github.io/contents/assets/images";
+
+  const response = await fetch(folder);
+  const files = await response.json();
+
+  const images = files.filter(file =>
+    /\.(jpg|jpeg|png|webp)$/i.test(file.name)
+  );
+
+  const gallery = document.getElementById("sensor-list");
+
+  images.forEach((file, index) => {
+    const card = document.createElement("div");
+    card.style.cssText =
+      "background:white;padding:12px;border-radius:12px;text-align:center;";
+
+    const img = document.createElement("img");
+    img.src = file.download_url;
+    img.alt = "Sensor " + (index + 1);
+    img.style.cssText =
+      "width:100%;height:190px;object-fit:contain;";
+
+    const name = document.createElement("h3");
+    name.textContent = file.name.replace(/\.[^.]+$/, "");
+
+    card.appendChild(img);
+    card.appendChild(name);
+    gallery.appendChild(card);
+  });
+}
+
+loadSensors();
+</script>
+
 </body>
 </html>
