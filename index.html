@@ -249,7 +249,39 @@ async function loadSensors() {
       "width:100%;height:190px;object-fit:contain;";
 
     const name = document.createElement("h3");
-    name.textContent = file.name.replace(/\.[^.]+$/, "");
+    
+const sensorNames = {
+  "WhatsApp Image 2026-12-04 at 12.11.47 PM.jpeg": "Sensor Module Testing",
+  "WhatsApp Image 2026-12-04 at 12.11.48 PM.jpeg": "Arduino LED Output Test",
+  "WhatsApp Image 2026-12-04 at 12.11.48 PM (1).jpeg": "Arduino LED Output Test - Circuit 2",
+  "WhatsApp Image 2026-12-04 at 12.11.48 PM (2).jpeg": "Arduino Sensor Connections",
+  "WhatsApp Image 2026-12-04 at 12.11.49 PM.jpeg": "Arduino Sensor Testing",
+  "WhatsApp Image 2026-12-04 at 12.11.49 PM (1).jpeg": "LED Indicator Testing",
+  "WhatsApp Image 2026-12-04 at 12.11.49 PM (2).jpeg": "Arduino LED Experiment",
+  "WhatsApp Image 2026-12-04 at 12.11.49 PM (3).jpeg": "Arduino Circuit Setup",
+  "WhatsApp Image 2026-12-04 at 12.11.50 PM.jpeg": "Arduino Board Connection",
+  "WhatsApp Image 2026-12-04 at 12.11.50 PM (1).jpeg": "Arduino Sensor Wiring",
+  "WhatsApp Image 2026-12-04 at 12.11.50 PM (2).jpeg": "Sensor Module LED Test",
+  "WhatsApp Image 2026-12-04 at 12.11.51 PM.jpeg": "Arduino Sensor Experiment",
+  "WhatsApp Image 2026-12-04 at 12.11.51 PM (1).jpeg": "Arduino LED Circuit",
+  "WhatsApp Image 2026-12-04 at 12.11.51 PM (2).jpeg": "Arduino LED Circuit - Test 2",
+  "WhatsApp Image 2026-12-04 at 12.11.51 PM (3).jpeg": "DHT11 Temperature and Humidity Sensor",
+  "WhatsApp Image 2026-12-04 at 12.11.52 PM.jpeg": "DHT11 Sensor with Arduino",
+  "WhatsApp Image 2026-12-04 at 12.11.52 PM (1).jpeg": "Electronic Module Testing",
+  "WhatsApp Image 2026-12-04 at 12.11.52 PM (2).jpeg": "Arduino Module Testing",
+  "WhatsApp Image 2026-12-04 at 12.11.53 PM.jpeg": "Sensor Probe Testing",
+  "WhatsApp Image 2026-12-04 at 12.11.53 PM (1).jpeg": "Sensor Probe Experiment",
+  "WhatsApp Image 2026-12-04 at 12.11.53 PM (2).jpeg": "Sensor Module Testing - Close-up",
+  "WhatsApp Image 2026-12-04 at 12.11.54 PM.jpeg": "Arduino LED Output Test - Setup 2",
+  "WhatsApp Image 2026-12-04 at 12.11.54 PM (1).jpeg": "Arduino LED Output Test - Setup 3",
+  "WhatsApp Image 2026-12-04 at 12.11.54 PM (2).jpeg": "Arduino Practical Experiment",
+  "WhatsApp Image 2026-12-04 at 12.11.55 PM.jpeg": "Sensor Probe with Arduino",
+  "WhatsApp Image 2026-12-04 at 12.11.55 PM (1).jpeg": "PIR Motion Sensor Testing",
+  "WhatsApp Image 2026-12-04 at 12.11.55 PM (2).jpeg": "PIR Motion Sensor with Arduino"
+};
+
+name.textContent = sensorNames[file.name] || "Sensor Project";
+
 
     card.appendChild(img);
     card.appendChild(name);
