@@ -31,7 +31,7 @@
 
     body {
       font-family: Inter, ui-sans-serif, system-ui, -apple-system,
-      BlinkMacSystemFont, "Segoe UI", sans-serif;
+        BlinkMacSystemFont, "Segoe UI", sans-serif;
       color: var(--ink);
       background: var(--paper);
       line-height: 1.65;
@@ -242,10 +242,27 @@
       font-size: .94rem;
     }
 
+    /* Academic Work: two cards per row */
     .grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0,1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 20px;
+      align-items: stretch;
+    }
+
+    .work-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .work-card p {
+      color: var(--muted);
+      margin: 6px 0 18px;
+    }
+
+    .work-card .btn {
+      margin-top: auto;
     }
 
     .tag-list {
@@ -262,21 +279,6 @@
       border-radius: 999px;
       font-size: .9rem;
       font-weight: 650;
-    }
-
-    .work-card {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-    }
-
-    .work-card p {
-      color: var(--muted);
-      margin: 6px 0 18px;
-    }
-
-    .work-card .btn {
-      margin-top: auto;
     }
 
     .contact-box {
@@ -318,8 +320,7 @@
       border-top: 1px solid var(--line);
     }
 
-    /* Sensor Gallery */
-
+    /* Sensor gallery */
     .sensor-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -377,6 +378,7 @@
         width: min(270px, 68vw);
       }
 
+      /* Stack cards on small screens */
       .grid {
         grid-template-columns: 1fr;
       }
@@ -391,7 +393,6 @@
 <body>
 
   <!-- HEADER -->
-
   <header>
     <nav class="container">
       <a class="brand" href="#home">ABHI<span>.</span></a>
@@ -401,6 +402,7 @@
         <li><a href="#education">Education</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#work">Academic Work</a></li>
+        <li><a href="#sensor-gallery">Sensors</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -409,13 +411,11 @@
   <main>
 
     <!-- HOME -->
-
     <div class="container hero" id="home">
       <div>
         <p class="eyebrow">Welcome to my portfolio</p>
 
         <h1>Hello, I'm <span>Abhi</span></h1>
-
         <p class="role">B.Tech Student | Technology Enthusiast</p>
 
         <p class="intro">
@@ -436,7 +436,6 @@
     </div>
 
     <!-- ABOUT -->
-
     <section id="about">
       <div class="container">
         <div class="section-heading">
@@ -457,7 +456,6 @@
     </section>
 
     <!-- EDUCATION -->
-
     <section id="education">
       <div class="container">
         <div class="section-heading">
@@ -476,7 +474,6 @@
     </section>
 
     <!-- SKILLS -->
-
     <section id="skills">
       <div class="container">
         <div class="section-heading">
@@ -502,7 +499,6 @@
     </section>
 
     <!-- ACADEMIC WORK -->
-
     <section id="work">
       <div class="container">
 
@@ -519,7 +515,6 @@
         <div class="grid">
 
           <!-- PRACTICAL RECORD -->
-
           <article class="work-card">
             <p class="eyebrow">Practical record</p>
 
@@ -541,7 +536,6 @@
           </article>
 
           <!-- DEVICE STUDIES -->
-
           <article class="work-card">
             <p class="eyebrow">Topics covered</p>
 
@@ -563,7 +557,6 @@
           </article>
 
           <!-- ARDUINO DOCUMENTATION -->
-
           <article class="work-card">
             <p class="eyebrow">Arduino practical</p>
 
@@ -583,8 +576,7 @@
             </a>
           </article>
 
-          <!-- PLA FILAMENT EXTRUDER PRESENTATION -->
-
+          <!-- PLA FILAMENT EXTRUDER -->
           <article class="work-card">
             <p class="eyebrow">Engineering project</p>
 
@@ -609,10 +601,8 @@
     </section>
 
     <!-- SENSOR GALLERY -->
-
     <section id="sensor-gallery">
       <div class="container">
-
         <div class="section-heading">
           <p class="eyebrow">My practical experiments</p>
           <h2>My Sensor Gallery</h2>
@@ -625,15 +615,12 @@
         <div id="sensor-list" class="sensor-grid">
           <p>Loading sensor photographs...</p>
         </div>
-
       </div>
     </section>
 
     <!-- CONTACT -->
-
     <section id="contact">
       <div class="container">
-
         <div class="contact-box">
           <p class="eyebrow">Let's connect</p>
           <h2>Contact Me</h2>
@@ -656,14 +643,12 @@
                target="_blank" rel="noopener">Instagram</a>
           </div>
         </div>
-
       </div>
     </section>
 
   </main>
 
   <!-- FOOTER -->
-
   <footer>
     <div class="container">
       © <span id="year"></span> Abhi · Student Portfolio
@@ -671,7 +656,6 @@
   </footer>
 
   <!-- JAVASCRIPT -->
-
   <script>
     document.getElementById("year").textContent =
       new Date().getFullYear();
@@ -684,7 +668,6 @@
       const gallery = document.getElementById("sensor-list");
 
       try {
-
         const response = await fetch(folder);
 
         if (!response.ok) {
@@ -781,7 +764,6 @@
 
           "WhatsApp Image 2026-12-04 at 12.11.55 PM (2).jpeg":
             "PIR Motion Sensor with Arduino"
-
         };
 
         images.forEach((file, index) => {
@@ -795,7 +777,6 @@
           img.loading = "lazy";
 
           const name = document.createElement("h3");
-
           name.textContent =
             sensorNames[file.name] || "Sensor Project";
 
@@ -817,12 +798,10 @@
           "<p>Unable to load sensor photographs. Please check the assets/images folder.</p>";
 
         console.error(error);
-
       }
     }
 
     loadSensors();
-
   </script>
 
 </body>
